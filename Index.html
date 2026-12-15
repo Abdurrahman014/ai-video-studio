@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>AI Video Studio</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>AI Video Studio</h1>
+      </div>
+      <div class="topbar-actions">
+        <label for="videoInput" class="btn btn-primary btn-sm" role="button" tabindex="0">
+          + Import Video
+        </label>
+        <input
+          type="file"
+          id="videoInput"
+          accept="video/mp4,video/quicktime,.mp4,.mov"
+          hidden
+        />
+        <button id="openSettingsBtn" class="icon-btn" aria-label="Settings" title="Settings">
+          ⚙
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Studio Workspace -->
+    <main class="workspace">
+      <!-- Video Stage -->
+      <section class="stage-card" aria-label="Video Preview">
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">🎬</div>
+          <h2>Import an MP4 or MOV Video</h2>
+          <p>Select a video from your iPhone Photos Library or Files app to begin editing.</p>
+          <label for="videoInput" class="btn btn-primary">
+            Choose Video File
+          </label>
+        </div>
+
+        <div id="playerContainer" class="player-container hidden">
+          <div class="video-wrapper">
+            <!-- playsinline keeps video inside the editor on iPhone Safari -->
+            <video id="studioVideo" playsinline webkit-playsinline preload="metadata"></video>
+            <div id="captionPreviewOverlay" class="caption-overlay hidden"></div>
+          </div>
+
+          <!-- Custom Touch-Friendly Playback Controls -->
+          <div class="controls-bar">
+            <div class="timeline-row">
+              <span id="currentTimeLabel" class="time-text">00:00</span>
+              <input
+                type="range"
+                id="timelineScrubber"
+                class="scrubber"
+                min="0"
+                max="100"
+                step="0.01"
+                value="0"
+                aria-label="Video Timeline"
+              />
+              <span id="durationLabel" class="time-text">00:00</span>
+            </div>
+
+            <div class="transport-row">
+              <button id="skipBackBtn" class="btn btn-ghost btn-sm" type="button">-5s</button>
+              <button id="playPauseBtn" class="btn btn-primary play-btn" type="button">Play</button>
+              <button id="skipForwardBtn" class="btn btn-ghost btn-sm" type="button">+5s</button>
+              <button id="muteToggleBtn" class="btn btn-ghost btn-sm" type="button">Mute</button>
+            </div>
+          </div>
+
+          <!-- Video Metadata Strip -->
+          <div class="meta-strip">
+            <span id="metaFileName" class="meta-pill">No file</span>
+            <span id="metaResolution" class="meta-pill">-- × --</span>
+            <span id="metaSize" class="meta-pill">0 MB</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Tool Panel -->
+      <section class="tool-panel" aria-live="polite">
+        <div id="panel-silence" class="panel-view active">
+          <div class="panel-header">
+            <h3>Auto Silence Removal</h3>
+            <span class="badge">Step 2</span>
+          </div>
+          <p class="panel-desc">
+            Ready to build in <strong>Step 2</strong>: automatic pause detection with adjustable sensitivity (dB), minimum silence length, and speech padding.
+          </p>
+        </div>
+
+        <div id="panel-captions" class="panel-view">
+          <div class="panel-header">
+            <h3>Roman Urdu Auto Captions</h3>
+            <span class="badge">Step 3</span>
+          </div>
+          <p class="panel-desc">
+            Ready to build in <strong>Step 3</strong>: speech recognition for spoken Urdu and Urdu + English converted into synced Roman Urdu.
+          </p>
+        </div>
+
+        <div id="panel-editor" class="panel-view">
+          <div class="panel-header">
+            <h3>Advanced Caption Editor</h3>
+            <span class="badge">Step 4</span>
+          </div>
+          <p class="panel-desc">
+            Ready to build in <strong>Step 4</strong>: word &amp; timestamp editing, split/merge, fonts, colors, positioning, SRT import/export, and undo/redo.
+          </p>
+        </div>
+
+        <div id="panel-clips" class="panel-view">
+          <div class="panel-header">
+            <h3>AI Short Clip Generator</h3>
+            <span class="badge">Step 5</span>
+          </div>
+          <p class="panel-desc">
+            Ready to build in <strong>Step 5</strong>: AI highlight finder with custom durations and automatic 9:16 vertical framing.
+          </p>
+        </div>
+
+        <div id="panel-export" class="panel-view">
+          <div class="panel-header">
+            <h3>Video Export &amp; Project Save</h3>
+            <span class="badge">Step 6</span>
+          </div>
+          <p class="panel-desc">
+            Ready to build in <strong>Step 6</strong>: render final videos with silence cuts and burned-in captions, plus offline project saving.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile-First Tool Navigation -->
+    <nav class="bottom-nav" aria-label="Studio Tools">
+      <button class="nav-tab active" data-target="panel-silence" type="button">
+        <span class="nav-icon" aria-hidden="true">✂️</span>
+        <span>Silence</span>
+      </button>
+      <button class="nav-tab" data-target="panel-captions" type="button">
+        <span class="nav-icon" aria-hidden="true">💬</span>
+        <span>Roman Urdu</span>
+      </button>
+      <button class="nav-tab" data-target="panel-editor" type="button">
+        <span class="nav-icon" aria-hidden="true">✏️</span>
+        <span>Editor</span>
+      </button>
+      <button class="nav-tab" data-target="panel-clips" type="button">
+        <span class="nav-icon" aria-hidden="true">📱</span>
+        <span>AI Clips</span>
+      </button>
+      <button class="nav-tab" data-target="panel-export" type="button">
+        <span class="nav-icon" aria-hidden="true">⬇️</span>
+        <span>Export</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Settings Modal (For Free Google AI Studio API Key in Step 3) -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="settingsTitle">Studio Settings</h3>
+        <button id="closeSettingsBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-help">
+        Your free Google AI Studio API key will be used in <strong>Step 3</strong> (Roman Urdu Captions) and <strong>Step 5</strong> (AI Short Clips). It stays saved privately on this device only.
+      </p>
+      <label class="field-label" for="apiKeyInput">Google AI Studio API Key (Optional for Step 1)</label>
+      <input
+        type="password"
+        id="apiKeyInput"
+        class="text-input"
+        placeholder="AIzaSy..."
+        autocomplete="off"
+      />
+      <div class="modal-actions">
+        <button id="clearApiKeyBtn" class="btn btn-ghost" type="button">Clear</button>
+        <button id="saveApiKeyBtn" class="btn btn-primary" type="button">Save Key</button>
+      </div>
+      <p id="settingsStatus" class="status-msg" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
